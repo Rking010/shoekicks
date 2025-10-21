@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FutureKicks - Shoe Store</title>
+  <style>
+    /* Reset & base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle, #0f0f0f, #1a1a1a);
+      color: #f0f0f0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: #0f0f0f;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 2px solid #00ffff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #00ffff;
+      text-shadow: 0 0 5px #00ffff;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      font-size: 1.1rem;
+      color: #ffffff;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #00ffff;
+      text-shadow: 0 0 5px #00ffff;
+    }
+
+    section {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .shoe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .shoe-card {
+      background: #141414;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .shoe-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+    }
+
+    .shoe-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .shoe-info {
+      margin-top: 15px;
+    }
+
+    .shoe-info h3 {
+      margin-bottom: 10px;
+      color: #00ffff;
+    }
+
+    .like-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .like-buttons button {
+      background: transparent;
+      border: 1px solid #00ffff;
+      color: #00ffff;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .like-buttons button:hover {
+      background: #00ffff;
+      color: #000;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid #333;
+      background: #0f0f0f;
+      color: #888;
+    }
+
+    /* Section Titles */
+    h2 {
+      color: #00ffff;
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    /* About & Contact Text */
+    .text-block {
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+      color: #ccc;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      nav a {
+        display: block;
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FutureKicks</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h2>Latest Shoes</h2>
+    <div class="shoe-grid" id="shoeGrid">
+      <!-- JS will inject shoes here -->
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="text-block">
+      <p>Welcome to <strong>FutureKicks</strong>, the home of the most advanced and stylish shoes. We believe that footwear should not only be functional but also futuristic. Our collection features unique designs, advanced materials, and smart aesthetics to help you stand out.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="text-block">
+      <p>Have questions, feedback, or collaboration ideas? Reach out to us at:</p>
+      <p>Email: contact@futurekicks.com</p>
+      <p>Phone: +1 (555) 123-4567</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 FutureKicks. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Sample shoes
+    const shoes = [
+      { name: "Quantum Runner", image: "https://images.unsplash.com/photo-1600180758890-6c3fd8453dc0", likes: 0, dislikes: 0 },
+      { name: "Neo Kicks", image: "https://images.unsplash.com/photo-1616699001874-6720d2b5a6fa", likes: 0, dislikes: 0 },
+      { name: "Sky Boost", image: "https://images.unsplash.com/photo-1600180761274-f8a1641f0b3f", likes: 0, dislikes: 0 },
+      { name: "Cyber Glide", image: "https://images.unsplash.com/photo-1611312446763-7c937b037c2c", likes: 0, dislikes: 0 },
+      { name: "Hover Dash", image: "https://images.unsplash.com/photo-1552346154-21d328b3a218", likes: 0, dislikes: 0 },
+      { name: "Lunar Sprint", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff", likes: 0, dislikes: 0 },
+      { name: "Photon Flex", image: "https://images.unsplash.com/photo-1617762122711-8b6eddddb9ab", likes: 0, dislikes: 0 },
+      { name: "Orbit Rise", image: "https://images.unsplash.com/photo-1575537302964-96cd3b6f2186", likes: 0, dislikes: 0 },
+    ];
+
+    const shoeGrid = document.getElementById('shoeGrid');
+
+    shoes.forEach((shoe, index) => {
+      const card = document.createElement('div');
+      card.className = 'shoe-card';
+
+      card.innerHTML = `
+        <img src="${shoe.image}?w=400&auto=format" alt="${shoe.name}">
+        <div class="shoe-info">
+          <h3>${shoe.name}</h3>
+          <div class="like-buttons">
+            <button onclick="like(${index})">👍 <span id="like-${index}">${shoe.likes}</span></button>
+            <button onclick="dislike(${index})">👎 <span id="dislike-${index}">${shoe.dislikes}</span></button>
+          </div>
+        </div>
+      `;
+      shoeGrid.appendChild(card);
+    });
+
+    function like(index) {
+      shoes[index].likes++;
+      document.getElementById(`like-${index}`).textContent = shoes[index].likes;
+    }
+
+    function dislike(index) {
+      shoes[index].dislikes++;
+      document.getElementById(`dislike-${index}`).textContent = shoes[index].dislikes;
+    }
+  </script>
+
+</body>
+</html>
